@@ -1,0 +1,11 @@
+graph TD
+  User["User provides research query"] --> Planner["PlannerAgent: Plan searches"]
+  Planner --> Search["SearchAgent: Perform web searches"]
+  Search --> Writer["WriterAgent: Synthesize report"]
+  Writer --> Output["Final Report & Follow-up Questions"]
+  subgraph Orchestration
+    ResearchManager["ResearchManager: Orchestrates the flow"]
+  end
+  ResearchManager -.-> Planner
+  ResearchManager -.-> Search
+  ResearchManager -.-> Writer
