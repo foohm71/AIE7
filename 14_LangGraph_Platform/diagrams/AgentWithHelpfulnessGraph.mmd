@@ -1,0 +1,11 @@
+%% AgentWithHelpfulnessGraph.mmd
+%% Mermaid diagram for the Agent with Helpfulness flow
+
+graph TD
+  start["__start__"] --> agent["agent"]
+  agent -->|tool calls present| action["action"]
+  agent -->|no tool calls| helpfulness["helpfulness"]
+  action --> agent
+  helpfulness -->|HELPFULNESS:Y| end["__end__"]
+  helpfulness -->|HELPFULNESS:END (loop limit)| end
+  helpfulness -->|HELPFULNESS:N| agent
