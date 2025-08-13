@@ -1,0 +1,18 @@
+# LangGraph A2A Agent Dependencies
+
+# Core LangGraph and LangChain dependencies
+langgraph>=0.3.18
+langchain-openai>=0.1.0
+langchain-core>=0.3.0
+
+# A2A Protocol dependencies
+a2a-sdk>=0.3.0
+
+# HTTP client for A2A communication
+httpx>=0.28.1
+
+# LangSmith for tracing and monitoring
+langsmith>=0.1.0
+
+# Logging and utilities
+python-dotenv>=1.1.0
