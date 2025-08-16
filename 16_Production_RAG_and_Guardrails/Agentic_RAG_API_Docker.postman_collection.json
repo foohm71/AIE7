@@ -1,0 +1,520 @@
+{
+	"info": {
+		"_postman_id": "agentic-rag-api-docker-collection",
+		"name": "Agentic RAG API - Docker",
+		"description": "Postman collection for testing the dockerized FastAPI Agentic RAG API with multiple instances",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Docker Health Check",
+			"item": [
+				{
+					"name": "Instance 1 Health",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url_1}}/health",
+							"host": [
+								"{{base_url_1}}"
+							],
+							"path": [
+								"health"
+							]
+						},
+						"description": "Check health of Docker Instance 1"
+					},
+					"response": []
+				},
+				{
+					"name": "Instance 2 Health",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url_2}}/health",
+							"host": [
+								"{{base_url_2}}"
+							],
+							"path": [
+								"health"
+							]
+						},
+						"description": "Check health of Docker Instance 2"
+					},
+					"response": []
+				},
+				{
+					"name": "Instance 3 Health",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url_3}}/health",
+							"host": [
+								"{{base_url_3}}"
+							],
+							"path": [
+								"health"
+							]
+						},
+						"description": "Check health of Docker Instance 3"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Docker Agent Queries",
+			"item": [
+				{
+					"name": "Instance 1 - Agent Query",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"query\": \"What is the main purpose of the Direct Loan Program?\",\n  \"use_cache\": true,\n  \"cache_ttl\": 3600\n}"
+						},
+						"url": {
+							"raw": "{{base_url_1}}/query",
+							"host": [
+								"{{base_url_1}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Process query using Docker Instance 1"
+					},
+					"response": []
+				},
+				{
+					"name": "Instance 2 - Agent Query",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"query\": \"How do students apply for federal loans?\",\n  \"use_cache\": true,\n  \"cache_ttl\": 3600\n}"
+						},
+						"url": {
+							"raw": "{{base_url_2}}/query",
+							"host": [
+								"{{base_url_2}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Process query using Docker Instance 2"
+					},
+					"response": []
+				},
+				{
+					"name": "Instance 3 - Agent Query",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"query\": \"What are the latest developments in AI safety?\",\n  \"use_cache\": true,\n  \"cache_ttl\": 3600\n}"
+						},
+						"url": {
+							"raw": "{{base_url_3}}/query",
+							"host": [
+								"{{base_url_3}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Process query using Docker Instance 3"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Docker RAG Queries",
+			"item": [
+				{
+					"name": "Instance 1 - RAG Query",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"query\": \"What are the eligibility requirements for student loans?\",\n  \"use_cache\": true,\n  \"cache_ttl\": 3600\n}"
+						},
+						"url": {
+							"raw": "{{base_url_1}}/rag",
+							"host": [
+								"{{base_url_1}}"
+							],
+							"path": [
+								"rag"
+							]
+						},
+						"description": "RAG query using Docker Instance 1"
+					},
+					"response": []
+				},
+				{
+					"name": "Instance 2 - RAG Query",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"query\": \"Explain the loan repayment process\",\n  \"use_cache\": true,\n  \"cache_ttl\": 3600\n}"
+						},
+						"url": {
+							"raw": "{{base_url_2}}/rag",
+							"host": [
+								"{{base_url_2}}"
+							],
+							"path": [
+								"rag"
+							]
+						},
+						"description": "RAG query using Docker Instance 2"
+					},
+					"response": []
+				},
+				{
+					"name": "Instance 3 - RAG Query",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"query\": \"What are the interest rates for federal student loans?\",\n  \"use_cache\": true,\n  \"cache_ttl\": 3600\n}"
+						},
+						"url": {
+							"raw": "{{base_url_3}}/rag",
+							"host": [
+								"{{base_url_3}}"
+							],
+							"path": [
+								"rag"
+							]
+						},
+						"description": "RAG query using Docker Instance 3"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Docker Cache Management",
+			"item": [
+				{
+					"name": "Instance 1 - Cache Stats",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url_1}}/cache/stats",
+							"host": [
+								"{{base_url_1}}"
+							],
+							"path": [
+								"cache",
+								"stats"
+							]
+						},
+						"description": "Get cache statistics from Docker Instance 1"
+					},
+					"response": []
+				},
+				{
+					"name": "Instance 2 - Cache Stats",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url_2}}/cache/stats",
+							"host": [
+								"{{base_url_2}}"
+							],
+							"path": [
+								"cache",
+								"stats"
+							]
+						},
+						"description": "Get cache statistics from Docker Instance 2"
+					},
+					"response": []
+				},
+				{
+					"name": "Instance 3 - Cache Stats",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url_3}}/cache/stats",
+							"host": [
+								"{{base_url_3}}"
+							],
+							"path": [
+								"cache",
+								"stats"
+							]
+						},
+						"description": "Get cache statistics from Docker Instance 3"
+					},
+					"response": []
+				},
+				{
+					"name": "Clear All Caches",
+					"item": [
+						{
+							"name": "Clear Instance 1 Cache",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{base_url_1}}/cache/clear",
+									"host": [
+										"{{base_url_1}}"
+									],
+									"path": [
+										"cache",
+										"clear"
+									]
+								},
+								"description": "Clear cache for Docker Instance 1"
+							},
+							"response": []
+						},
+						{
+							"name": "Clear Instance 2 Cache",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{base_url_2}}/cache/clear",
+									"host": [
+										"{{base_url_2}}"
+									],
+									"path": [
+										"cache",
+										"clear"
+									]
+								},
+								"description": "Clear cache for Docker Instance 2"
+							},
+							"response": []
+						},
+						{
+							"name": "Clear Instance 3 Cache",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{base_url_3}}/cache/clear",
+									"host": [
+										"{{base_url_3}}"
+									],
+									"path": [
+										"cache",
+										"clear"
+									]
+								},
+								"description": "Clear cache for Docker Instance 3"
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Docker Load Testing",
+			"item": [
+				{
+					"name": "Load Test - Same Query Across Instances",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"query\": \"What is the main purpose of the Direct Loan Program?\",\n  \"use_cache\": true,\n  \"cache_ttl\": 3600\n}"
+						},
+						"url": {
+							"raw": "{{base_url_1}}/query",
+							"host": [
+								"{{base_url_1}}"
+							],
+							"path": [
+								"query"
+							]
+						},
+						"description": "Test same query across multiple instances to verify shared Redis cache"
+					},
+					"response": []
+				},
+				{
+					"name": "Load Test - Different Queries",
+					"item": [
+						{
+							"name": "Instance 1 - Web Search",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"query\": \"What are the latest developments in AI safety?\",\n  \"use_cache\": true,\n  \"cache_ttl\": 1800\n}"
+								},
+								"url": {
+									"raw": "{{base_url_1}}/query",
+									"host": [
+										"{{base_url_1}}"
+									],
+									"path": [
+										"query"
+									]
+								},
+								"description": "Web search query on Instance 1"
+							},
+							"response": []
+						},
+						{
+							"name": "Instance 2 - Academic Search",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"query\": \"Find recent papers about transformer architectures\",\n  \"use_cache\": true,\n  \"cache_ttl\": 7200\n}"
+								},
+								"url": {
+									"raw": "{{base_url_2}}/query",
+									"host": [
+										"{{base_url_2}}"
+									],
+									"path": [
+										"query"
+									]
+								},
+								"description": "Academic search query on Instance 2"
+							},
+							"response": []
+						},
+						{
+							"name": "Instance 3 - RAG Query",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"query\": \"What are the eligibility requirements for student loans?\",\n  \"use_cache\": true,\n  \"cache_ttl\": 3600\n}"
+								},
+								"url": {
+									"raw": "{{base_url_3}}/rag",
+									"host": [
+										"{{base_url_3}}"
+									],
+									"path": [
+										"rag"
+									]
+								},
+								"description": "RAG query on Instance 3"
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url_1",
+			"value": "http://localhost:8001",
+			"type": "string"
+		},
+		{
+			"key": "base_url_2",
+			"value": "http://localhost:8002",
+			"type": "string"
+		},
+		{
+			"key": "base_url_3",
+			"value": "http://localhost:8003",
+			"type": "string"
+		}
+	]
+}

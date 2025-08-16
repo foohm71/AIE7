@@ -1,0 +1,35 @@
+# FastAPI and web server dependencies
+fastapi==0.116.1
+uvicorn[standard]==0.35.0
+pydantic==2.11.7
+
+# Redis client
+redis==6.4.0
+
+# Environment variable management
+python-dotenv==1.1.1
+
+# LangChain and related dependencies
+langchain==0.3.25
+langchain-openai==0.2.0
+langchain-community==0.3.0
+langchain-core==0.3.59
+langchain-text-splitters==0.3.8
+langchain-qdrant==0.1.4
+
+# LangGraph for agent workflows
+langgraph==0.5.4
+
+# Vector store and embeddings
+qdrant-client==1.11.2
+openai==1.99.9
+
+# Search tools
+tavily-python==0.7.10
+arxiv==2.2.0
+
+# PDF processing
+pymupdf==1.24.10
+
+# Additional utilities
+typing-extensions==4.14.1

@@ -1,0 +1,157 @@
+version: '3.8'
+
+services:
+  # Redis server for caching
+  redis:
+    image: redis:7-alpine
+    container_name: agentic_rag_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    environment:
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # FastAPI Agentic RAG Instance 1
+  agentic_rag_1:
+    build: .
+    container_name: agentic_rag_instance_1
+    expose:
+      - "8000"
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+      - REDIS_DB=0
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - TAVILY_API_KEY=${TAVILY_API_KEY}
+      - LANGCHAIN_API_KEY=${LANGCHAIN_API_KEY}
+      - LANGCHAIN_TRACING_V2=${LANGCHAIN_TRACING_V2:-false}
+      - LANGCHAIN_PROJECT=${LANGCHAIN_PROJECT:-agentic_rag}
+      - AGENT_MODEL=${AGENT_MODEL:-gpt-4}
+      - AGENT_TEMPERATURE=${AGENT_TEMPERATURE:-0.1}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-text-embedding-3-small}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4.1-mini}
+      - PDF_FILE_PATH=${PDF_FILE_PATH:-./data/student_loans.pdf}
+      - CACHE_TTL=${CACHE_TTL:-3600}
+      - ENVIRONMENT=production
+      - ENABLE_MONITORING=${ENABLE_MONITORING:-true}
+      - ENABLE_CACHING=${ENABLE_CACHING:-true}
+    volumes:
+      - ./data:/app/data:ro
+      - ./cache:/app/cache
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # FastAPI Agentic RAG Instance 2
+  agentic_rag_2:
+    build: .
+    container_name: agentic_rag_instance_2
+    expose:
+      - "8000"
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+      - REDIS_DB=0
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - TAVILY_API_KEY=${TAVILY_API_KEY}
+      - LANGCHAIN_API_KEY=${LANGCHAIN_API_KEY}
+      - LANGCHAIN_TRACING_V2=${LANGCHAIN_TRACING_V2:-false}
+      - LANGCHAIN_PROJECT=${LANGCHAIN_PROJECT:-agentic_rag}
+      - AGENT_MODEL=${AGENT_MODEL:-gpt-4}
+      - AGENT_TEMPERATURE=${AGENT_TEMPERATURE:-0.1}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-text-embedding-3-small}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4.1-mini}
+      - PDF_FILE_PATH=${PDF_FILE_PATH:-./data/student_loans.pdf}
+      - CACHE_TTL=${CACHE_TTL:-3600}
+      - ENVIRONMENT=production
+      - ENABLE_MONITORING=${ENABLE_MONITORING:-true}
+      - ENABLE_CACHING=${ENABLE_CACHING:-true}
+    volumes:
+      - ./data:/app/data:ro
+      - ./cache:/app/cache
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # FastAPI Agentic RAG Instance 3
+  agentic_rag_3:
+    build: .
+    container_name: agentic_rag_instance_3
+    expose:
+      - "8000"
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+      - REDIS_DB=0
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - TAVILY_API_KEY=${TAVILY_API_KEY}
+      - LANGCHAIN_API_KEY=${LANGCHAIN_API_KEY}
+      - LANGCHAIN_TRACING_V2=${LANGCHAIN_TRACING_V2:-false}
+      - LANGCHAIN_PROJECT=${LANGCHAIN_PROJECT:-agentic_rag}
+      - AGENT_MODEL=${AGENT_MODEL:-gpt-4}
+      - AGENT_TEMPERATURE=${AGENT_TEMPERATURE:-0.1}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-text-embedding-3-small}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4.1-mini}
+      - PDF_FILE_PATH=${PDF_FILE_PATH:-./data/student_loans.pdf}
+      - CACHE_TTL=${CACHE_TTL:-3600}
+      - ENVIRONMENT=production
+      - ENABLE_MONITORING=${ENABLE_MONITORING:-true}
+      - ENABLE_CACHING=${ENABLE_CACHING:-true}
+    volumes:
+      - ./data:/app/data:ro
+      - ./cache:/app/cache
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Nginx Load Balancer
+  nginx:
+    image: nginx:alpine
+    container_name: agentic_rag_nginx
+    ports:
+      - "8000:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - agentic_rag_1
+      - agentic_rag_2
+      - agentic_rag_3
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/nginx-health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  redis_data:
+    driver: local

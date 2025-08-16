@@ -1,0 +1,75 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+env
+pip-log.txt
+pip-delete-this-directory.txt
+.tox
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.git
+.mypy_cache
+.pytest_cache
+.hypothesis
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Project specific
+cache/
+cache_experiment/
+cache_quick_test/
+*.db
+*.sqlite
+*.sqlite3
+redis_data/
+redis.conf
+redis.pid
+redis.log
+
+# Documentation
+README.md
+README_FastAPI.md
+*.md
+
+# Testing
+test_fastapi.py
+cache_performance_experiment.py
+
+# Development
+start_agentic_rag.py
+redis_server.py

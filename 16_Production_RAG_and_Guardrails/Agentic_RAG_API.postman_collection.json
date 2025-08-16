@@ -1,0 +1,274 @@
+{
+	"info": {
+		"_postman_id": "agentic-rag-api-collection",
+		"name": "Agentic RAG API",
+		"description": "Postman collection for testing the FastAPI Agentic RAG API with Redis caching",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/health",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"health"
+					]
+				},
+				"description": "Check the health of the API and its dependencies (Redis, Agent, RAG)"
+			},
+			"response": []
+		},
+		{
+			"name": "Agent Query",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"query\": \"What is the main purpose of the Direct Loan Program?\",\n  \"use_cache\": true,\n  \"cache_ttl\": 3600\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/query",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"query"
+					]
+				},
+				"description": "Process a query using the simple agent with caching"
+			},
+			"response": []
+		},
+		{
+			"name": "Agent Query - No Cache",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"query\": \"How do students apply for federal loans?\",\n  \"use_cache\": false\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/query",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"query"
+					]
+				},
+				"description": "Process a query using the simple agent without caching"
+			},
+			"response": []
+		},
+		{
+			"name": "RAG Query",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"query\": \"What are the eligibility requirements for student loans?\",\n  \"use_cache\": true,\n  \"cache_ttl\": 3600\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/rag",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"rag"
+					]
+				},
+				"description": "Process a query using only the RAG chain"
+			},
+			"response": []
+		},
+		{
+			"name": "Web Search Query",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"query\": \"What are the latest developments in AI safety?\",\n  \"use_cache\": true,\n  \"cache_ttl\": 1800\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/query",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"query"
+					]
+				},
+				"description": "Test web search functionality through the agent"
+			},
+			"response": []
+		},
+		{
+			"name": "Academic Search Query",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"query\": \"Find recent papers about transformer architectures\",\n  \"use_cache\": true,\n  \"cache_ttl\": 7200\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/query",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"query"
+					]
+				},
+				"description": "Test academic search functionality through the agent"
+			},
+			"response": []
+		},
+		{
+			"name": "Cache Statistics",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/cache/stats",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"cache",
+						"stats"
+					]
+				},
+				"description": "Get cache statistics and performance metrics"
+			},
+			"response": []
+		},
+		{
+			"name": "List Cache Keys",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/cache/keys",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"cache",
+						"keys"
+					]
+				},
+				"description": "List all cache keys in Redis"
+			},
+			"response": []
+		},
+		{
+			"name": "Clear Cache",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/cache/clear",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"cache",
+						"clear"
+					]
+				},
+				"description": "Clear all cache data from Redis"
+			},
+			"response": []
+		},
+		{
+			"name": "Cache Performance Test",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"query\": \"What is the main purpose of the Direct Loan Program?\",\n  \"use_cache\": true,\n  \"cache_ttl\": 3600\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/query",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"query"
+					]
+				},
+				"description": "Test cache performance by making the same query multiple times"
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		}
+	]
+}
